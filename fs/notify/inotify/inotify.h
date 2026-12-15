@@ -17,12 +17,15 @@ struct inotify_inode_mark {
 };
 
 /*
- * Return the inotify mask bits exposed to userspace.
- * Exclude internal fsnotify flags.
+ * INOTIFY_USER_FLAGS represents all of the mask bits that we expose to
+ * userspace.  There is at least one bit (FS_EVENT_ON_CHILD) which is
+ * used only internally to the kernel.
  */
-static inline u32 inotify_mark_user_mask(struct fsnotify_mark *fsn_mark)
+#define INOTIFY_USER_MASK (IN_ALL_EVENTS | IN_ONESHOT | IN_EXCL_UNLINK)
+
+static inline __u32 inotify_mark_user_mask(struct fsnotify_mark *fsn_mark)
 {
-	return fsn_mark->mask & IN_ALL_EVENTS;
+	return fsn_mark->mask & INOTIFY_USER_MASK;
 }
 
 static inline struct inotify_event_info *INOTIFY_E(struct fsnotify_event *fse)
